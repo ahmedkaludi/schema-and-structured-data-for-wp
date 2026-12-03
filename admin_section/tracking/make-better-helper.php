@@ -37,19 +37,18 @@ function saswp_is_plugins_page() {
 
 function saswp_add_deactivation_feedback_modal() {
     
-  
-    if( !is_admin() && !saswp_is_plugins_page()) {
-        return;
-    }
+    if ( is_admin() && saswp_is_plugins_page() ) {
 
-    $current_user = wp_get_current_user();
-    if( !($current_user instanceof WP_User) ) {
-        $email = '';
-    } else {
-        $email = trim( $current_user->user_email );
-    }
+        $current_user = wp_get_current_user();
+        if( !($current_user instanceof WP_User) ) {
+            $email = '';
+        } else {
+            $email = trim( $current_user->user_email );
+        }
 
-    require_once SASWP_DIR_NAME. '/admin_section/tracking/deactivate-feedback.php';
+        require_once SASWP_DIR_NAME. '/admin_section/tracking/deactivate-feedback.php';
+
+    }
     
 }
 
