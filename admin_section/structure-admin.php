@@ -827,10 +827,8 @@ function saswp_comparison_logic_checker($input, $post){
           }else if ( is_admin() && is_object( $post ) && ! empty( $post->ID ) ) {
             $url          = get_permalink( $post->ID );
           }else if ( ! is_admin() && isset( $wp->request ) ) {
-            $url          = $wp->request;
+            $url          = trailingslashit( home_url( $wp->request ) );
           }
-          
-          $home_page_url  = get_home_url();
           
           if ( $comparison == 'equal' ) {
             if ( strpos( $url, $data ) !== false ) {
@@ -838,7 +836,7 @@ function saswp_comparison_logic_checker($input, $post){
             }
           }
           if ( $comparison == 'not_equal' ) {
-            if ( strpos( $url, $data ) == false ) {
+            if ( strpos( $url, $data ) === false ) {
               $result = true;
             }
           }
