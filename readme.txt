@@ -4,7 +4,7 @@ Tags: Schema, Structured Data, Rich Snippets, SEO, AMP
 Requires at least: 5.3.0
 Tested up to: 7.2
 Requires PHP: 5.6.20
-Stable tag: 1.71.1
+Stable tag: 1.72
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Schema & Structured Data adds Google Rich Snippets markup according to Schema.org guidelines to structure your site for SEO.
@@ -157,6 +157,14 @@ You can contact us from [here](http://structured-data-for-wp.com/contact-us/)
 
 == Changelog ==
 
+= 1.72 (19 December 2026) =
+* Fixed: Disabled SSL Verification in SASWP Pro Extension Manager and HTTP License URL #2500
+* Fixed: Deactivation feedback modal (with current user's email) is output on every admin page, not just Plugins #2502
+* Fixed: Timepicker script conflicts with jQuery UI timepicker #2503
+* Fixed: URL Parameter placement fails to match full URLs on frontend #2504
+* Fixed: Duplicate ACF Custom Fields Appearing in Schema Property Mapping Dropdown #2505
+* Fixed: Tested with wordpress 7.2 and updated readme.txt #2506
+
 = 1.71.1 (23 November 2026) =
 * Fixed: Removed accidental UTF-8 BOM from PHP files causing media library and REST API issues #2498
 
@@ -295,10 +303,5 @@ You can contact us from [here](http://structured-data-for-wp.com/contact-us/)
 * Feature: Added compatibility for Meta Box #2388
 * Fixed: Issue with course schema #2391
 * Fixed: Review collection sorting issue #2392
-
-= 1.53 (28 November 2025) =
-* Promotion Banner BFCM #2386
-* Added Fields: legalName, contactPoint to the Organization schema #2385
-* Tested Upto WordPress 6.9.
 
 All changelog available on [GitHub](https://github.com/ahmedkaludi/schema-and-structured-data-for-wp/releases).
