@@ -2,7 +2,7 @@
 Contributors: magazine3
 Tags: Schema, Structured Data, Rich Snippets, SEO, AMP
 Requires at least: 5.3.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6.20
 Stable tag: 1.71.1
 License: GPLv2 or later
