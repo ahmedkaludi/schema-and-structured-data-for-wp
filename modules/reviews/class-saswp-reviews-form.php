@@ -103,6 +103,13 @@ class SASWP_Reviews_Form {
                         
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             $rv_link   = isset($_SERVER['HTTP_REFERER'])?sanitize_url($_SERVER['HTTP_REFERER']):''; 
+
+            $headers = getallheaders();
+            $is_amp  = false;
+            if ( isset( $headers['AMP-Same-Origin'] ) ) {
+                $is_amp = true;
+            }
+
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Reason: Nonce verification done here so unslash is not used.
             if ( ! isset( $_POST['saswp_review_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['saswp_review_nonce'] ) ), 'saswp_review_form' ) ) {
                 if($is_amp){
@@ -114,41 +121,46 @@ class SASWP_Reviews_Form {
                     exit; 
                 }
                 
-           }
-
-            $headers = getallheaders();
-            $is_amp  = false;
-            if ( isset( $headers['AMP-Same-Origin']) ) {
-                $is_amp = true;
             }
-            $site_key   = get_option('saswp_g_site_key');
-            $secret_key = get_option('saswp_g_secret_key');
 
-            if( $site_key != '' && $secret_key != '' ){
-                
-                $captcha = '';
+            global $sd_data;
+            if ( ! is_array( $sd_data ) ) {
+                $sd_data = get_option( 'sd_data', array() );
+            }
 
-                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash --Reason: Nonce verification done here so unslash is not used.
-                if ( isset( $_POST['g-recaptcha-response']) ) {
-                    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash --Reason: Nonce verification done here so unslash is not used.
-                    $captcha = $_POST['g-recaptcha-response'];
-                }
-                
-                if(!$captcha){
+            $captcha_enabled = ! empty( $sd_data['saswp_ar_captcha_checkbox'] ) && 1 === intval( $sd_data['saswp_ar_captcha_checkbox'] );
+            $site_key        = isset( $sd_data['saswp_g_site_key'] ) ? trim( (string) $sd_data['saswp_g_site_key'] ) : '';
+            $secret_key      = isset( $sd_data['saswp_g_secret_key'] ) ? trim( (string) $sd_data['saswp_g_secret_key'] ) : '';
+
+            if ( $captcha_enabled && '' !== $site_key && '' !== $secret_key ) {
+                $captcha = isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '';
+
+                if ( empty( $captcha ) ) {
                     wp_safe_redirect( $rv_link );
                     exit;
                 }
-                
-                $url          = 'https://www.google.com/recaptcha/api/siteverify?secret=' . urlencode($secret_key) .  '&response=' . urlencode($captcha);
-                $resultset       = wp_remote_get($url);
-                if ( ! is_wp_error( $resultset) ) {
-                    $responseKeys = json_decode(wp_remote_retrieve_body($resultset), true);
-                    if(!$responseKeys["success"]){
-                        wp_safe_redirect( $rv_link );
-                        exit;
-                    }
-                }                                                                
 
+                $resultset = wp_remote_post(
+                    'https://www.google.com/recaptcha/api/siteverify',
+                    array(
+                        'body'    => array(
+                            'secret'   => $secret_key,
+                            'response' => $captcha,
+                        ),
+                        'timeout' => 15,
+                    )
+                );
+
+                if ( is_wp_error( $resultset ) ) {
+                    wp_safe_redirect( $rv_link );
+                    exit;
+                }
+
+                $response_keys = json_decode( wp_remote_retrieve_body( $resultset ), true );
+                if ( ! is_array( $response_keys ) || empty( $response_keys['success'] ) ) {
+                    wp_safe_redirect( $rv_link );
+                    exit;
+                }
             }
                                     
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash --Reason: Nonce verification done here so unslash is not used.
@@ -343,8 +355,8 @@ class SASWP_Reviews_Form {
         if ( !wp_verify_nonce( $_POST['saswp_security_nonce'], 'saswp_ajax_check_nonce' ) ){
            return;  
         } 
-        if(!current_user_can( saswp_current_user_can()) ) {
-            die( '-1' );    
+        if ( ! current_user_can( 'manage_options' ) ) {
+            die( '-1' );
         }
 
         if ( ! isset( $_POST['gsitekey']) && !isset($_POST['gsecretkey']) ) {

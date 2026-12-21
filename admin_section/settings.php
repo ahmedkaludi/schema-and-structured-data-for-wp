@@ -5031,12 +5031,16 @@ function saswp_enqueue_style_js( $hook ) {
             'translable_txt'               => $translable_txt,
             'is_rtl'                       => is_rtl(),     
             'tag_ID'                       => $tag_id,
-            'req_from'                     => $req_from,     
-            'saswp_g_site_key'             => isset($sd_data['saswp_g_site_key'])?sanitize_text_field($sd_data['saswp_g_site_key']):'',    
-            'saswp_g_secret_key'           => isset($sd_data['saswp_g_secret_key'])?sanitize_text_field($sd_data['saswp_g_secret_key']):'',    
-            'saswp_enable_gcaptcha'        => isset($sd_data['saswp_ar_captcha_checkbox'])?intval($sd_data['saswp_ar_captcha_checkbox']):0,    
+            'req_from'                     => $req_from,
 
         );
+
+        $is_reviews_or_collections_list = ( 'edit.php' === $hook && in_array( $post_type, array( 'saswp_reviews', 'saswp-collections' ), true ) );
+        if ( $is_reviews_or_collections_list && current_user_can( 'manage_options' ) ) {
+            $data['saswp_g_site_key']      = isset( $sd_data['saswp_g_site_key'] ) ? sanitize_text_field( $sd_data['saswp_g_site_key'] ) : '';
+            $data['saswp_g_secret_key']    = isset( $sd_data['saswp_g_secret_key'] ) ? sanitize_text_field( $sd_data['saswp_g_secret_key'] ) : '';
+            $data['saswp_enable_gcaptcha'] = isset( $sd_data['saswp_ar_captcha_checkbox'] ) ? intval( $sd_data['saswp_ar_captcha_checkbox'] ) : 0;
+        }
                         
         $data = apply_filters('saswp_localize_filter',$data,'saswp_localize_data');
 	// Color picker CSS
