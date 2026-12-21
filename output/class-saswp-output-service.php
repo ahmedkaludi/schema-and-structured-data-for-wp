@@ -9803,16 +9803,36 @@ Class SASWP_Output_Service{
 	        $saswp_meta_array = $wpdb->get_results( $wpdb->prepare("SELECT DISTINCT meta_key FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $meta_search_value), ARRAY_A ); 
 
             if ( isset( $saswp_meta_array ) && ! empty( $saswp_meta_array ) ) {
-                
+
+                $meta_keys_lookup = array_flip( wp_list_pluck( $saswp_meta_array, 'meta_key' ) );
+                $acf_ref_prefix   = $wpdb->esc_like( 'field_' ) . '%';
+
 				foreach ( $saswp_meta_array as $value ) {
-				
-						$data[] = array(
-							'id'   => $value['meta_key'],
-							'text' => preg_replace( '/^_/', '', esc_html( str_replace( '_', ' ', $value['meta_key'] ) ) ),
+
+					$meta_key = $value['meta_key'];
+
+					// Skip ACF internal reference keys (_field_name -> field_...) when the actual field_name exists.
+					if ( 0 === strpos( $meta_key, '_' ) && isset( $meta_keys_lookup[ substr( $meta_key, 1 ) ] ) ) {
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+						$is_acf_ref = $wpdb->get_var(
+							$wpdb->prepare(
+								"SELECT 1 FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s LIMIT 1",
+								$meta_key,
+								$acf_ref_prefix
+							)
 						);
-					
+						if ( $is_acf_ref ) {
+							continue;
+						}
+					}
+
+					$data[] = array(
+						'id'   => $meta_key,
+						'text' => preg_replace( '/^_/', '', esc_html( str_replace( '_', ' ', $meta_key ) ) ),
+					);
+
 				}
-                                
+
 			}
 
             //aioseo wp_aioseo_posts support starts here

@@ -2,7 +2,7 @@
 /*
 Plugin Name: Schema & Structured Data for WP & AMP
 Description: Schema & Structured Data adds Google Rich Snippets markup according to Schema.org guidelines to structure your site for SEO. (AMP Compatible) 
-Version: 1.71.1
+Version: 1.72
 Text Domain: schema-and-structured-data-for-wp
 Domain Path: /languages
 Author: Magazine3
@@ -13,7 +13,7 @@ License: GPL2
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'SASWP_VERSION', '1.71.1' );
+define( 'SASWP_VERSION', '1.72' );
 define( 'SASWP_DIR_NAME_FILE', __FILE__ );
 define( 'SASWP_DIR_NAME', dirname( __FILE__ ) );
 define( 'SASWP_DIR_URI', plugin_dir_url( __FILE__ ) );
@@ -25,7 +25,7 @@ if ( ! defined( 'SASWP_ITEM_FOLDER_NAME' ) ) {
 }
 define( 'SASWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SASWP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
-define( 'SASWP_EDD_STORE_URL', 'http://structured-data-for-wp.com/' );
+define( 'SASWP_EDD_STORE_URL', 'https://structured-data-for-wp.com/' );
 
 // define( 'SASWP_ENVIRONMENT', 'development' );
 define( 'SASWP_ENVIRONMENT', 'production' );

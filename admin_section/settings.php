@@ -5144,13 +5144,15 @@ function saswp_enqueue_saswp_select2_js( $hook ) {
             wp_enqueue_style( 'saswp-select2-wp-style', SASWP_PLUGIN_URL. 'admin_section/css/saswp-select2-wp.css', array('saswp-select2-style'), SASWP_VERSION );
         }         
         
-        // If ACF is active then dequeue timepicker script on posts and pages
+        // If ACF is active or on WooCommerce coupon screen, dequeue timepicker script to prevent conflicts
         $current_screen     =   get_current_screen();
         $post_types         =   saswp_post_type_generator();
         if ( is_object( $current_screen ) && ! empty( $current_screen->post_type ) ) {
-            if (  class_exists( 'acf' ) && ( is_array( $post_types ) && in_array( $current_screen->post_type, $post_types ) ) ) {
-                wp_dequeue_script('saswp-timepicker-js');  
-            }    
+            $is_acf_post_type = class_exists( 'acf' ) && is_array( $post_types ) && in_array( $current_screen->post_type, $post_types, true );
+            $is_shop_coupon   = ( 'shop_coupon' === $current_screen->post_type ) && ( wp_script_is( 'jquery-ui-timepicker-addon', 'enqueued' ) || class_exists( 'WC_Smart_Coupons' ) );
+            if ( $is_acf_post_type || $is_shop_coupon ) {
+                wp_dequeue_script( 'saswp-timepicker-js' );
+            }
         }
         
 }
