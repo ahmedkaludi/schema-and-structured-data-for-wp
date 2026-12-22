@@ -4,7 +4,7 @@ Tags: Schema, Structured Data, Rich Snippets, SEO, AMP
 Requires at least: 5.3.0
 Tested up to: 7.2
 Requires PHP: 5.6.20
-Stable tag: 1.72
+Stable tag: 1.73
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Schema & Structured Data adds Google Rich Snippets markup according to Schema.org guidelines to structure your site for SEO.
@@ -157,6 +157,10 @@ You can contact us from [here](http://structured-data-for-wp.com/contact-us/)
 
 == Changelog ==
 
+= 1.73 (22 December 2026) =
+* Feature: validFrom for Product offers, or option to omit priceValidUntil when no sale is scheduled #2506
+* Fixed: Vulnerabilities discovered by Amit Karpe (@amitkarpe) / Agent Engineering
+
 = 1.72 (19 December 2026) =
 * Fixed: Disabled SSL Verification in SASWP Pro Extension Manager and HTTP License URL #2500
 * Fixed: Deactivation feedback modal (with current user's email) is output on every admin page, not just Plugins #2502
@@ -292,16 +296,5 @@ You can contact us from [here](http://structured-data-for-wp.com/contact-us/)
 = 1.54.1 (17 January 2026) =
 * Fixed: Vulnerability reported by Wordfence Security and researched by type5afe #2395
 * Fixed: Role based access issue #2398
-
-= 1.54 (31 December 2025) =
-* Fixed: Heading and description translation issue in schema due to incomatibility with tranlatepress #2373
-* Feature: Added more fields in Physician schema #2375
-* Fixed: Double star rating options appearing in comment box when enabling comment rating module #2378
-* Fixed: Keywords field not working with blog posting schema #2381
-* Feature: Added compatibility for Capterra platform #2382
-* Fixed: Removed promotion banner BFCM #2386
-* Feature: Added compatibility for Meta Box #2388
-* Fixed: Issue with course schema #2391
-* Fixed: Review collection sorting issue #2392
 
 All changelog available on [GitHub](https://github.com/ahmedkaludi/schema-and-structured-data-for-wp/releases).
