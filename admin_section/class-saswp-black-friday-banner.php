@@ -234,7 +234,7 @@ class SASWP_Black_Friday_Banner {
 
                     <!-- Zone 3: High-Converting CTA Button -->
                     <div class="saswp-bf-col-cta">
-                        <a class="saswp-bf-bar-btn" href="<?php echo $pricing_url; ?>" target="_blank" rel="noopener noreferrer">
+                        <a class="saswp-bf-bar-btn" href="<?php echo esc_attr( $pricing_url ); ?>" target="_blank" rel="noopener noreferrer">
                             <span class="saswp-bf-btn-text"><?php esc_html_e( 'Claim The Offer Now', 'schema-and-structured-data-for-wp' ); ?></span>
                             <span class="saswp-bf-btn-icon">⚡</span>
                         </a>
