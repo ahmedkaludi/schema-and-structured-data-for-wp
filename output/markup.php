@@ -1675,6 +1675,9 @@ function saswp_product_schema_markup($schema_id, $schema_post_id, $all_post_meta
                     
                 }
                 $input1['offers']['priceValidUntil'] = isset($all_post_meta['saswp_product_schema_priceValidUntil_'.$schema_id])?gmdate('Y-m-d\TH:i:s\Z',strtotime($all_post_meta['saswp_product_schema_priceValidUntil_'.$schema_id][0])):'';
+                if ( ! empty( $all_post_meta['saswp_product_schema_validFrom_'.$schema_id][0] ) ) {
+                    $input1['offers']['validFrom'] = gmdate('Y-m-d\TH:i:s\Z', strtotime($all_post_meta['saswp_product_schema_validFrom_'.$schema_id][0]));
+                }
             
                 if( isset($all_post_meta['saswp_product_schema_high_price_'.$schema_id][0]) && isset($all_post_meta['saswp_product_schema_low_price_'.$schema_id][0]) ){
                     $input1['offers']['@type']           = 'AggregateOffer';
@@ -2196,6 +2199,9 @@ function saswp_product_group_schema_markup( $schema_id, $schema_post_id, $all_po
                 }
                 if ( ! empty( $varient['saswp_product_grp_schema_priceValidUntil'] ) ) {
                     $data['offers']['priceValidUntil'] =   $varient['saswp_product_grp_schema_priceValidUntil'];
+                }
+                if ( ! empty( $varient['saswp_product_grp_schema_validFrom'] ) ) {
+                    $data['offers']['validFrom'] = $varient['saswp_product_grp_schema_validFrom'];
                 }
                 if ( ! empty( $varient['saswp_product_grp_offer_icondition'] ) ) {
                     $data['offers']['itemCondition'] =   $varient['saswp_product_grp_offer_icondition'];

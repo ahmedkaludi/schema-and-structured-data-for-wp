@@ -394,6 +394,11 @@ return array( 'schema_type_element' => array(
 	                            'type'      => 'text',    
                        	),
 				array(
+	                            'label'     => esc_html__( 'Valid From', 'schema-and-structured-data-for-wp' ),
+	                            'name'      => 'saswp_product_grp_schema_validFrom',
+	                            'type'      => 'text',
+                       	),
+				array(
 					'label'     => esc_html__( 'Offer Item Condition', 'schema-and-structured-data-for-wp' ),
 					'name'      => 'saswp_product_grp_offer_icondition',
 					'type'      => 'select',                        

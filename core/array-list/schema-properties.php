@@ -6494,6 +6494,12 @@ function saswp_get_fields_by_schema_type( $schema_id = null, $condition = null, 
                             'default' => saswp_remove_warnings($product_details, 'product_priceValidUntil', 'saswp_string')    
                        ),
                         array(
+                            'label'   => esc_html__( 'Valid From', 'schema-and-structured-data-for-wp' ),
+                            'id'      => 'saswp_product_schema_validFrom_'.$schema_id,
+                            'type'    => 'text',
+                            'default' => saswp_remove_warnings($product_details, 'product_validFrom', 'saswp_string')
+                       ),
+                        array(
                             'label'   => esc_html__( 'Currency', 'schema-and-structured-data-for-wp' ),
                             'id'      => 'saswp_product_schema_currency_'.$schema_id,
                             'type'    => 'text', 
@@ -6945,6 +6951,12 @@ function saswp_get_fields_by_schema_type( $schema_id = null, $condition = null, 
                                 'id'      => 'saswp_product_grp_schema_priceValidUntil_'.$schema_id,
                                 'type'    => 'text',
                                 'default' => saswp_remove_warnings($product_details, 'product_priceValidUntil', 'saswp_string')    
+                            ),
+                            array(
+                                'label'   => esc_html__( 'Valid From', 'schema-and-structured-data-for-wp' ),
+                                'id'      => 'saswp_product_grp_schema_validFrom_'.$schema_id,
+                                'type'    => 'text',
+                                'default' => saswp_remove_warnings($product_details, 'product_validFrom', 'saswp_string')
                             ),
                             array(
                                 'label'   => esc_html__( 'Currency', 'schema-and-structured-data-for-wp' ),

@@ -6185,6 +6185,9 @@ Class SASWP_Output_Service{
                     if ( isset( $custom_fields['saswp_product_schema_priceValidUntil']) ) {
                      $input1['offers']['priceValidUntil'] =    $custom_fields['saswp_product_schema_priceValidUntil'];
                      
+                    }
+                    if ( isset( $custom_fields['saswp_product_schema_validFrom'] ) && $custom_fields['saswp_product_schema_validFrom'] !== '' ) {
+                        $input1['offers']['validFrom'] = $custom_fields['saswp_product_schema_validFrom'];
                     }                   
                     if ( isset( $custom_fields['saswp_product_schema_condition']) ) {
                      $input1['offers']['itemCondition'] =    $custom_fields['saswp_product_schema_condition'];
@@ -6409,6 +6412,9 @@ Class SASWP_Output_Service{
                         if ( isset( $custom_fields['saswp_product_grp_schema_priceValidUntil']) ) {
                          $input1['offers']['priceValidUntil'] =    $custom_fields['saswp_product_grp_schema_priceValidUntil'];
                          
+                        }
+                        if ( isset( $custom_fields['saswp_product_grp_schema_validFrom'] ) && $custom_fields['saswp_product_grp_schema_validFrom'] !== '' ) {
+                            $input1['offers']['validFrom'] = $custom_fields['saswp_product_grp_schema_validFrom'];
                         }                   
                         if ( isset( $custom_fields['saswp_product_grp_schema_condition']) ) {
                          $input1['offers']['itemCondition'] =    $custom_fields['saswp_product_grp_schema_condition'];
@@ -9990,7 +9996,8 @@ Class SASWP_Output_Service{
                  
              }
                                                    
-             $date_on_sale                           = $product->get_date_on_sale_to();                            
+             $date_on_sale                           = $product->get_date_on_sale_to();
+             $date_on_sale_from                      = $product->get_date_on_sale_from();                            
              $product_details['product_name']        = $product->get_title();
              
              $product_desc                           = '';
@@ -10091,19 +10098,12 @@ Class SASWP_Output_Service{
                 $product_details['product_sku']             = $post_id;             
              }             
              
-             if ( isset( $date_on_sale) ) {
-                 
-             $product_details['product_priceValidUntil'] = $date_on_sale->date('Y-m-d G:i:s');    
-             
-             }else{
-            
-                $mdate = get_the_modified_date("c");
-                
-                if($mdate){
-                    $mdate = strtotime($mdate);                    
-                    $product_details['product_priceValidUntil'] = gmdate("c", strtotime("+1 years", $mdate)); 
-                }    
-                                                          
+             if ( isset( $date_on_sale ) && is_object( $date_on_sale ) ) {
+                 $product_details['product_priceValidUntil'] = $date_on_sale->date('Y-m-d G:i:s');
+             }
+
+             if ( isset( $date_on_sale_from ) && is_object( $date_on_sale_from ) ) {
+                 $product_details['product_validFrom'] = $date_on_sale_from->date('c');
              }       
              
              $product_details['product_currency'] = get_option( 'woocommerce_currency' );             
@@ -10873,8 +10873,15 @@ Class SASWP_Output_Service{
                                                         'price'             => saswp_remove_warnings($product_details, 'product_price', 'saswp_string'),
                                                         'priceCurrency'     => saswp_modify_currency_code(saswp_remove_warnings($product_details, 'product_currency', 'saswp_string')),
                                                         'url'               => saswp_get_permalink(),
-                                                        'priceValidUntil'   => saswp_remove_warnings($product_details, 'product_priceValidUntil', 'saswp_string')
                                                     );
+                                        $price_valid_until = saswp_remove_warnings($product_details, 'product_priceValidUntil', 'saswp_string');
+                                        if ( ! empty( $price_valid_until ) ) {
+                                            $input1['offers']['priceValidUntil'] = $price_valid_until;
+                                        }
+                                        $valid_from = saswp_remove_warnings($product_details, 'product_validFrom', 'saswp_string');
+                                        if ( ! empty( $valid_from ) ) {
+                                            $input1['offers']['validFrom'] = $valid_from;
+                                        }
                                     
 							
                             }else{
@@ -10896,8 +10903,15 @@ Class SASWP_Output_Service{
                                             'price'             => $price,
                                             'priceCurrency'     => saswp_modify_currency_code(saswp_remove_warnings($product_details, 'product_currency', 'saswp_string')),
                                             'url'               => saswp_get_permalink(),
-                                            'priceValidUntil'   => saswp_remove_warnings($product_details, 'product_priceValidUntil', 'saswp_string')
                                         );
+                                        $price_valid_until = saswp_remove_warnings($product_details, 'product_priceValidUntil', 'saswp_string');
+                                        if ( ! empty( $price_valid_until ) ) {
+                                            $input1['offers']['priceValidUntil'] = $price_valid_until;
+                                        }
+                                        $valid_from = saswp_remove_warnings($product_details, 'product_validFrom', 'saswp_string');
+                                        if ( ! empty( $valid_from ) ) {
+                                            $input1['offers']['validFrom'] = $valid_from;
+                                        }
                                    
 
                                 }else{
